@@ -1,0 +1,223 @@
+.masters-container {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.masters-header {
+  margin-bottom: 30px;
+}
+
+.masters-header h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.breadcrumb {
+  background-color: #e9ecef;
+  padding: 8px 15px;
+  border-radius: 4px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.add-entry-card {
+  background-color: white;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.add-entry-card .card-body {
+  padding: 20px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+  outline: 0;
+}
+
+/* Simple hover effect for primary buttons */
+.btn-primary:hover:not(:disabled) {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.table-controls {
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 0;
+}
+
+.entries-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.entries-select {
+  width: auto;
+  min-width: 60px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.search-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.search-input {
+  width: 200px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.table-container {
+  background-color: white;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.masters-table {
+  margin-bottom: 0;
+}
+
+.masters-table thead th {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.masters-table tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #dee2e6;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.masters-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.edit-btn {
+  background-color: #007bff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.delete-btn:hover {
+  background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+}
+
+.table-summary {
+  background-color: white;
+  padding: 15px 20px;
+  border-top: 1px solid #dee2e6;
+  border-radius: 0 0 8px 8px;
+}
+
+.entries-info {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.pagination-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 4px;
+  min-width: 40px;
+}
+
+.pagination-btn.active {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .masters-container {
+    padding: 10px;
+  }
+  
+  .add-entry-section {
+    padding: 15px;
+  }
+  
+  .table-controls {
+    padding: 10px 15px;
+  }
+  
+  .search-input {
+    width: 150px;
+  }
+  
+  .masters-table {
+    font-size: 12px;
+  }
+  
+  .masters-table thead th,
+  .masters-table tbody td {
+    padding: 8px 10px;
+  }
+} 

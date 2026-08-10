@@ -1,9 +1,9 @@
 import { Outlet } from "react-router-dom";
 
 
-function MainLayout() {
+function UserLayout() {
     return <>
         <Outlet />
     </>
 }
-export default MainLayout;
+export default UserLayout;
