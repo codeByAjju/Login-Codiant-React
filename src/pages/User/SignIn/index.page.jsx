@@ -13,12 +13,10 @@ function UserLogIn() {
   const dispatch = useDispatch();
 
   async function OnSubmit(values) {
-    console.log("it is values", values);
     const res = await UserAuthServices.userLogIn(values);
-    console.log(res);
     if (res) {
-      setLocalStorageToken(res?.data?.data?.User?.token);
-      dispatch(loginAction(res?.data?.data?.User));
+      setLocalStorageToken(res?.data?.data?.token);
+      dispatch(loginAction(res?.data?.data));
       setIsAlertVisible(true);
     } else window.alert("Unauthorized User");
   }

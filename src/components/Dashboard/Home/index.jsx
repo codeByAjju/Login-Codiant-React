@@ -196,7 +196,7 @@ function UserDashboard() {
                   src="./balloons.png"
                   // src="https://as2.ftcdn.net/v2/jpg/06/77/06/63/1000_F_677066322_V3a0KoN3cNnUzaLPpvXV7MVsmnHwbG4e.webp"
                   alt="BigCo Inc. logo"
-                  style={{ height: "150px", width: "90px" }}
+                  // style={{ height: "150px", width: "90px" }}
                 />
               </div>
             </div>
