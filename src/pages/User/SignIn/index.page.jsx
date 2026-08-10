@@ -6,7 +6,7 @@ import { useState } from "react";
 import { setLocalStorageToken } from "../../../utils/common.util";
 import { loginAction } from "../../../redux/AuthSlice/index";
 import { useDispatch } from "react-redux";
-
+import routesMap from "../../../routeControl/userRoutMap";
 function UserLogIn() {
   const [isAlertVisible, setIsAlertVisible] = useState(false);
   const navigate = useNavigate();
@@ -18,6 +18,7 @@ function UserLogIn() {
       setLocalStorageToken(res?.data?.data?.token);
       dispatch(loginAction(res?.data?.data));
       setIsAlertVisible(true);
+      navigate(routesMap.DASHBOARD.path);
     } else window.alert("Unauthorized User");
   }
   return (
