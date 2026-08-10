@@ -1,8 +1,5 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import validation from "./validation";
-import routesMap from "../../../../../routeControl/userRoutMap";
-import { Link } from "react-router-dom";
-import { useHistory } from "react-router-dom";
 import { useState } from "react";
 import "./Login.css";
 function LoginForm({ onSubmit }) {
@@ -82,7 +79,7 @@ function LoginForm({ onSubmit }) {
                               id="form1Example3"
                               style={{ cursor: "pointer" }}
                             />
-                            <label className="form-check-label" for="form1Example3">
+                            <label className="form-check-label" htmlFor="form1Example3">
                               Stay logged in
                             </label>
                           </div>

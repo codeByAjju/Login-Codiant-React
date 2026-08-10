@@ -18,3 +18,12 @@ export const GetLocalStorageToken = () => {
   }
   return false;
 };
+
+export const removeLocalStorageToken = (navigate) => {
+  if (localStorage.getItem(`${NAME_KEY}:token`)) {
+    localStorage.setItem(`${NAME_KEY}:token`, null);
+  }
+  if (navigate) {
+    navigate("/login");
+  }
+};

@@ -1,4 +1,4 @@
 export const baseRoutes = {
   userBaseRoutes: "/",
-  adminBaseRoute: "/admin",
+  superAdminBaseRoute: "/superAdmin",
 };
