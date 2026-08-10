@@ -9,7 +9,7 @@ export const APIrequest = async ({
         console.log(bodyData);
         const axiosConfig = {
             method: method || "GET",
-            baseURL: "http://localhost:3030/",
+            baseURL: import.meta.env.VITE_REACT_APP_API_BASE_URL,
             headers: {
                 "content-type": "application/json",
             },

@@ -5,9 +5,9 @@ import { SuperAdminHomePage } from "../../../pages/SuperAdmin";
 export default function route() {
   return [
     {
-      path: SuperAdminAccessRoute.HOME.path,
-      name: "Home",
-      key: SuperAdminAccessRoute.HOME.path,
+      path: SuperAdminAccessRoute.DASHBOARD.path,
+      name: "Dashboard",
+      key: SuperAdminAccessRoute.DASHBOARD.path,
       commonRoute: true,
       private: false,
       withAuth: true,
