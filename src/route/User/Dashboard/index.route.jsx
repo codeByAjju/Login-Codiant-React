@@ -1,5 +1,4 @@
 import routesMap from "../../../routeControl/userRoutMap";
-import { UserDashboard } from "../../../pages";
 
 export default function route() {
   return [
@@ -11,7 +10,7 @@ export default function route() {
       private: false,
       withAuth: true,
       belongsToHeader: true,
-      element: <UserDashboard />,
+      element: <h1>Protected Route</h1>,
     },
   ];
 }
