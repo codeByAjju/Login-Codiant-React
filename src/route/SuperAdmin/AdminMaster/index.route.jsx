@@ -8,6 +8,8 @@ export default function route() {
       key: SuperAdminAccessRoute.DASHBOARD.path,
       name: "Admin Profile",
       private: true,
+      adminAccess: true,
+      commonRoute: false,
       element: <h1>Admin Dashboard</h1>,
       // element: <AdminDashboard />,
     },
@@ -16,6 +18,8 @@ export default function route() {
       key: SuperAdminAccessRoute.MASTERS.path,
       name: "Masters",
       private: true,
+      adminAccess: true,
+      commonRoute: false,
       element: <AdminMasters />,
     }
   ];

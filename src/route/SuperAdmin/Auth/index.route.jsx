@@ -1,5 +1,4 @@
-import routesMap from "../../../routeControl/userRoutMap.js";
-import UserLogIn from "../../../pages/User/SignIn/index.page.jsx";
+import UserLogIn from "../../../pages/SuperAdmin/SignIn/index.page.jsx";
 import SuperAdminAccessRoute from "../../../routeControl/superAdminRoutMap";
 export default function route() {
   return [

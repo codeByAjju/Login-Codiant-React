@@ -7,7 +7,7 @@ export default function route() {
       name: "DASHBOARD",
       key: routesMap.DASHBOARD.path,
       commonRoute: true,
-      private: false,
+      private: true,
       withAuth: true,
       belongsToHeader: true,
       element: <h1>Protected Route</h1>,

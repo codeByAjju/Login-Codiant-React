@@ -1,111 +1,267 @@
 import PropTypes from "prop-types";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useSelector } from "react-redux";
-import { generatePath, matchPath, useLocation, useParams } from "react-router-dom";
+import {
+  generatePath,
+  matchPath,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import { toast } from "react-toastify";
+
 import { baseRoutes } from "../../helpers/baseRoutes";
-import { getUserAuthData } from "../../redux/AuthSlice/index";
+import { getUserAuthData } from "../../redux/AuthSlice";
 import { getCompletePathList } from "../../route";
+
 import authDriver from "../../utils/auth.util";
 import logger from "../../utils/logger";
+
 import userAccessRoute from "../../routeControl/userRoutMap";
 import SuperAdminAccessRoute from "../../routeControl/superAdminRoutMap";
 
-/**
- * Functional component representing the main application layout.
- * Manages user authentication, redirects, and renders children components.
- * @param {Object} setRedirectPath - Function to set the redirection path.
- * @param {ReactNode} children - The components to be rendered within the layout.
- */
-function AppLayout({ setRedirectPath, children }) {
-  const location = useLocation(); 
-  const params = useParams();
-  const userData = useSelector(getUserAuthData);
-  /**
-   * Function to generate a path based on the provided data and parameters.
-   * @param {string} data - The path template.
-   * @returns {string} - The generated path.
-   */
+const roleRedirectMap = {
+  admin: SuperAdminAccessRoute.DASHBOARD.path,
+  user: userAccessRoute.DASHBOARD.path,
+};
 
-  function getGeneratedPath(data) {
+function AppLayout({ setRedirectPath, children }) {
+  const location = useLocation();
+  const params = useParams();
+
+  const userData = useSelector(getUserAuthData);
+
+  /**
+   * ---------------------------------------------------------
+   * Normalize user role
+   * ---------------------------------------------------------
+   *
+   * Your actual userData:
+   *
+   * {
+   *   role: "admin"
+   * }
+   *
+   * So DON'T use:
+   *
+   * userData.UserRoles[0].Role.name
+   */
+  const role = userData?.role?.toLowerCase() || null;
+
+  /**
+   * ---------------------------------------------------------
+   * Generate dynamic route path
+   * ---------------------------------------------------------
+   */
+  const getGeneratedPath = (routePath) => {
     try {
-      return generatePath(data, params);
+      return generatePath(routePath, params);
     } catch (error) {
       logger(error);
-      return data;
+      return routePath;
     }
-  }
-
-  // Find the active route based on the current browser path
-  const activeRoute = getCompletePathList().find((e) => {
-    const routePath = getGeneratedPath(e.key);
-    const browserPath = location.pathname;
-    return routePath === browserPath;
-  });
-//   const activeRoute = getCompletePathList().find((e) =>
-//   matchPath({ path: e.key, end: true }, location.pathname)
-// );
-  const roleRedirectMap = {
-    Admin: SuperAdminAccessRoute.DASHBOARD.path,
-    User: userAccessRoute.DASHBOARD.path,
   };
-  // const activeRoute = getCompletePathList().find(e => e.key === location.pathname);
-  // const activeRoute = getCompletePathList().find(e => e.key.search(location.pathname.replace(/[0-9]/g, '')) >=0)
-  const isPrivate = activeRoute?.private;
-  const isValid = authDriver(activeRoute, userData, location.pathname);
+
   /**
-   * Function to check the validity of the user and redirect accordingly.
+   * ---------------------------------------------------------
+   * Find active route
+   * ---------------------------------------------------------
+   *
+   * matchPath is better than:
+   *
+   * routePath === location.pathname
+   *
+   * because it supports dynamic routes.
+   *
+   * Example:
+   *
+   * /user/profile/:id
+   * /user/profile/123
    */
-  function checkValid() {
-    if (!isValid) {
-      let publicPath = "/login";
-      let privatePath = "";
-      let path = "";
-
-      let checkData =
-        Array.isArray(userData?.UserRoles) && userData.UserRoles.length > 0
-          ? userData.UserRoles[0].Role?.name
-          : path;
-
-      if (
-        ["Admin", "User"].includes(
-          checkData
-        )
-      ) {
-        privatePath = `${roleRedirectMap[checkData]}`;
-        publicPath = `${baseRoutes.userBaseRoutes}/login`;
-      } else {
-        privatePath = "/login";
-      }
-
-      if (isPrivate === true) {
-        /** ******* If route type is private but not*****************
-         * ******* able to prove their identity as valid entity*****
-         * ********* so redirect it to public route******** */
-        toast.warning("Your Token is expired. Please login again.");
-        setRedirectPath(publicPath);
-        // return false;
-      } else if (isPrivate === false) {
-        /** ******* If route type is public but not*****************
-         * ******* able to prove their identity as valid entity*****
-         * ********* so redirect it to private route******** */
-        setRedirectPath(privatePath);
-      }
-    } else {
-      // setRedirectPath(location.pathname);
+  const activeRoute = getCompletePathList().find((route) => {
+    if (!route?.key) {
+      return false;
     }
-  }
 
+    try {
+      const generatedPath = getGeneratedPath(route.key);
+
+      if (generatedPath === location.pathname) {
+        return true;
+      }
+
+      return Boolean(
+        matchPath(
+          {
+            path: route.key,
+            end: true,
+          },
+          location.pathname
+        )
+      );
+    } catch (error) {
+      logger(error);
+      return false;
+    }
+  });
+
+  /**
+   * ---------------------------------------------------------
+   * Route information
+   * ---------------------------------------------------------
+   */
+  const isPrivate = activeRoute?.private;
+
+  /**
+   * ---------------------------------------------------------
+   * Check authentication / authorization
+   * ---------------------------------------------------------
+   */
+  const isValid = authDriver(
+    activeRoute,
+    userData,
+    location.pathname
+  );
+
+  const isAdminRoute =
+    activeRoute?.adminAccess === true ||
+    location.pathname
+      .replace(/^\/+/, "")
+      .startsWith(baseRoutes.superAdminBaseRoute.replace(/^\/+/, ""));
+
+  /**
+   * ---------------------------------------------------------
+   * Check route validity
+   * ---------------------------------------------------------
+   */
+  const checkValid = useCallback(() => {
+    /**
+     * Unknown route
+     *
+     * Don't render children.
+     */
+    if (!activeRoute) {
+      return;
+    }
+
+    /**
+     * -------------------------------------------------------
+     * CURRENT ROUTE IS VALID
+     * -------------------------------------------------------
+     */
+    if (isValid) {
+      return;
+    }
+
+    /**
+     * -------------------------------------------------------
+     * CURRENT ROUTE IS INVALID
+     * -------------------------------------------------------
+     */
+
+    /**
+     * Logged-in user/admin trying to access
+     * unauthorized route.
+     */
+    if (userData?.token && role && roleRedirectMap[role]) {
+      /**
+       * Admin trying to access user route
+       */
+      if (
+        role === "admin" &&
+        activeRoute?.commonRoute === true &&
+        activeRoute?.adminAccess !== true
+      ) {
+        toast.warning("You are not authorized to access this page.");
+
+        setRedirectPath(
+          roleRedirectMap.admin
+        );
+
+        return;
+      }
+
+      /**
+       * User trying to access admin route
+       */
+      if (
+        role === "user" &&
+        activeRoute?.adminAccess === true
+      ) {
+        toast.warning("You are not authorized to access this page.");
+
+        setRedirectPath(
+          roleRedirectMap.user
+        );
+
+        return;
+      }
+
+      /**
+       * Logged-in user trying to access login/public page.
+       */
+      if (activeRoute?.private === false) {
+        setRedirectPath(
+          roleRedirectMap[role]
+        );
+
+        return;
+      }
+
+      /**
+       * Any other unauthorized private route.
+       */
+      setRedirectPath(
+        roleRedirectMap[role]
+      );
+
+      return;
+    }
+
+    /**
+     * -------------------------------------------------------
+     * USER IS NOT LOGGED IN
+     * -------------------------------------------------------
+     */
+
+    if (isPrivate === true) {
+      toast.warning("Please login to continue.");
+
+      setRedirectPath(
+        isAdminRoute
+          ? SuperAdminAccessRoute.LOGIN.path
+          : userAccessRoute.LOGIN.path
+      );
+    }
+  }, [
+    activeRoute,
+    isAdminRoute,
+    isPrivate,
+    isValid,
+    role,
+    setRedirectPath,
+    userData?.token,
+  ]);
+
+  /**
+   * ---------------------------------------------------------
+   * Run authorization whenever pathname changes
+   * ---------------------------------------------------------
+   */
   useEffect(() => {
     checkValid();
-  }, [location.pathname]);
+  }, [checkValid]);
 
-  // Render children components only if the user is valid
-  return <>{isValid && children}</>;
+  /**
+   * ---------------------------------------------------------
+   * Render only authorized routes
+   * ---------------------------------------------------------
+   */
+  return <>{isValid ? children : null}</>;
 }
 
-export default AppLayout;
 AppLayout.propTypes = {
   setRedirectPath: PropTypes.func.isRequired,
   children: PropTypes.node,
 };
+
+export default AppLayout;

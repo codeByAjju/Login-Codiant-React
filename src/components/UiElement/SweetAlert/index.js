@@ -1,16 +1,19 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import Swal from "sweetalert2";
 
-function SweetAlert({ show, setIsAlertVisible, ...rest }) {
+function SweetAlert({ show, setIsAlertVisible, title, text, icon, timer }) {
   useEffect(() => {
     if (!show) return;
 
     Swal.fire({
-      ...rest,
+      title,
+      text,
+      icon,
+      timer,
     }).then(() => {
       setIsAlertVisible(false);
     });
-  }, [show, setIsAlertVisible]);
+  }, [icon, setIsAlertVisible, show, text, timer, title]);
 
   return null;
 }

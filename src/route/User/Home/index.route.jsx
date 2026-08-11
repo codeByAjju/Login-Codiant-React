@@ -1,5 +1,4 @@
 import routesMap from "../../../routeControl/userRoutMap";
-import { Home } from "../../../pages";
 
 export default function route() {
   return [
@@ -11,7 +10,7 @@ export default function route() {
       private: true,
       withAuth: true,
       belongsToHeader: true,
-      element: <Home />,
+      element: <h1>User public routes</h1>,
     },
   ];
 }

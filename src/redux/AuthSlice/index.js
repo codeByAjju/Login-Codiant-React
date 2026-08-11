@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { removeLocalStorageToken } from "../../utils/common.util"
+import logger from "../../utils/logger";
 
 
 export const authSlice = createSlice({
@@ -11,36 +12,32 @@ export const authSlice = createSlice({
 
   reducers: {
     loginAction: (state, action) => {
-      return (
-        state = {
-          ...state,
-          userData: { ...action.payload }
-        }
-      )
+      return {
+        ...state,
+        userData: { ...action.payload }
+      };
     },
-    removeDataFromRedux: (state, action) => {
-      return (
-        state = {
-          ...state,
-          userData: {}
-        }
-      )
+    removeDataFromRedux: (state) => {
+      return {
+        ...state,
+        userData: {}
+      };
     }
   },
 
   logoutSuperAdminAction: (state) => {
-    return (state = {
+    return {
       ...state,
       superAdminAuth: {},
-      userAuthdata: {},
-    });
+      userData: {},
+    };
   },
 
   updateSuperAdminDataAction: (state, action) => {
-    return (state = {
+    return {
       ...state,
       superAdminAuth: { ...action.payload },
-    });
+    };
   },
 })
 
@@ -72,5 +69,5 @@ export const logout = (navigate) => async (dispatch) => {
 
 export const selectUser = (state) => state.auth.userData;
 export const getSuperAdminAuthData = (state) => state.auth.superAdminAuth;
-export const getUserAuthData = (state) => state.auth.userAuthdata;
+export const getUserAuthData = (state) => state.auth.userData;
 export default authSlice.reducer;

@@ -6,6 +6,8 @@ import { useState } from "react";
 import { setLocalStorageToken } from "../../../utils/common.util";
 import { loginAction } from "../../../redux/AuthSlice/index";
 import { useDispatch } from "react-redux";
+import routesMap from "../../../routeControl/userRoutMap";
+import SuperAdminAccessRoute from "../../../routeControl/superAdminRoutMap";
 
 function UserLogIn() {
   const [isAlertVisible, setIsAlertVisible] = useState(false);
@@ -13,13 +15,19 @@ function UserLogIn() {
   const dispatch = useDispatch();
 
   async function OnSubmit(values) {
-    console.log("it is values", values);
     const res = await UserAuthServices.userLogIn(values);
-    console.log(res);
-    if (res) {
-      setLocalStorageToken(res?.data?.data?.User?.token);
-      dispatch(loginAction(res?.data?.data?.User));
+    const authData = res?.data?.data?.User ?? res?.data?.data;
+    const role = authData?.role?.toLowerCase();
+
+    if (authData?.token) {
+      setLocalStorageToken(authData.token);
+      dispatch(loginAction(authData));
       setIsAlertVisible(true);
+      navigate(
+        role === "user"
+          ? routesMap.DASHBOARD.path
+          : SuperAdminAccessRoute.DASHBOARD.path
+      );
     } else window.alert("Unauthorized User");
   }
   return (
