@@ -1,20 +1,22 @@
-import { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
-import { GetLocalStorageToken } from '../../utils/common.util';
-import routesMap from '../../routeControl/userRoutMap';
+import { useEffect, useState } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
+import AppLayout from "../App/index.layout";
 
 function PublicLayout() {
+    const [redirectPath, setRedirectPath] = useState("");
     const navigate = useNavigate();
 
     useEffect(() => {
-        if (GetLocalStorageToken()) {
-            navigate(routesMap.DASHBOARD.path, { replace: true });
+        if (redirectPath) {
+            navigate(redirectPath, { replace: true });
         }
-    }, [navigate]);
+    }, [navigate, redirectPath]);
 
     return <>
-    <Outlet/>
-    </>;
+        <AppLayout setRedirectPath={setRedirectPath}>
+            <Outlet />
+        </AppLayout>
+    </>
 }
 
-export default PublicLayout; 
+export default PublicLayout;

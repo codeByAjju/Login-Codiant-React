@@ -16,7 +16,7 @@ function SignUpForm({onSubmit}) {
       <Formik initialValues={{...initialValues}}
       validationSchema={validation()}
       onSubmit={onSubmit}>
-        {(props) => {
+        {() => {
           return (
             <Form>
               <div className="wrapper mt-5">

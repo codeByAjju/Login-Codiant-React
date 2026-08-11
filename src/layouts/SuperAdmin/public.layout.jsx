@@ -4,13 +4,14 @@ import AppLayout from "../App/index.layout";
 
 function SuperAdminPublicLayout() {
   const navigate = useNavigate();
-  const [redirectpath, setRedirectPath] = useState("");
+  const [redirectPath, setRedirectPath] = useState("");
 
   useEffect(() => {
-    if (redirectpath) {
-      navigate(redirectpath);
+    if (redirectPath) {
+      navigate(redirectPath, { replace: true });
     }
-  }, [redirectpath]);
+  }, [navigate, redirectPath]);
+
   return (
     <>
       <main className="nk-body npc-default pg-auth">

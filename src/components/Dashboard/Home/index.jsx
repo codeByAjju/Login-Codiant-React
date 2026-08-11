@@ -1,4 +1,3 @@
-import React from "react";
 import "./userDashboard.css";
 function UserDashboard() {
   return (

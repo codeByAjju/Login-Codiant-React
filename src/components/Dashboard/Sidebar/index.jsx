@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
-  FaTh,
-  FaBars,
-  FaUserAlt,
-  FaCommentAlt,
-  FaBriefcase,
-  FaCaretDown,
-  FaCaretRight,
-} from "react-icons/fa";
+  AppstoreOutlined as FaTh,
+  MenuOutlined as FaBars,
+  UserOutlined as FaUserAlt,
+  MessageOutlined as FaCommentAlt,
+  ProjectOutlined as FaBriefcase,
+  CaretDownOutlined as FaCaretDown,
+  CaretRightOutlined as FaCaretRight,
+} from "@ant-design/icons";
 import { NavLink } from "react-router-dom";
 
 const Sidebar = ({ children }) => {

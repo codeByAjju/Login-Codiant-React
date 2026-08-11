@@ -1,5 +1,4 @@
 import SuperAdminAccessRoute from "../../../routeControl/superAdminRoutMap";
-import { Home } from "../../../pages";
 import { SuperAdminHomePage } from "../../../pages/SuperAdmin";
 
 export default function route() {
@@ -8,8 +7,9 @@ export default function route() {
       path: SuperAdminAccessRoute.DASHBOARD.path,
       name: "Dashboard",
       key: SuperAdminAccessRoute.DASHBOARD.path,
-      commonRoute: true,
-      private: false,
+      commonRoute: false,
+      private: true,
+      adminAccess: true,
       withAuth: true,
       belongsToHeader: true,
       element: <SuperAdminHomePage />,

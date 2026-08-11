@@ -1,7 +1,5 @@
-import { useSelector } from "react-redux";
 import config from "../config";
 import CryptoJS from "crypto-js";
-import { useState } from "react";
 
 export const setLocalStorageToken = (token) => {
   localStorage.setItem(
@@ -20,9 +18,8 @@ export const GetLocalStorageToken = () => {
 };
 
 export const removeLocalStorageToken = (navigate) => {
-  if (localStorage.getItem(`${NAME_KEY}:token`)) {
-    localStorage.setItem(`${NAME_KEY}:token`, null);
-  }
+  localStorage.removeItem(`${config.NAME_KEY}:token`);
+
   if (navigate) {
     navigate("/login");
   }

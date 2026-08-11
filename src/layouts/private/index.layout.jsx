@@ -1,16 +1,22 @@
-import React from "react";
-import { Outlet, Navigate } from "react-router-dom";
-import { GetLocalStorageToken } from "../../utils/common.util";
-import routesMap from "../../routeControl/userRoutMap";
+import { Outlet, useNavigate } from "react-router-dom";
+import AppLayout from "../App/index.layout";
+import { useEffect, useState } from "react";
 
 function PrivateLayout() {
-  const token = GetLocalStorageToken();
-  if (!token) {
-    return <Navigate to={routesMap.LOGIN.path} replace />;
-  }
+  const [redirectPath, setRedirectPath] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (redirectPath) {
+      navigate(redirectPath, { replace: true });
+    }
+  }, [navigate, redirectPath]);
+
   return <>
-    <Outlet />
-  </>;
+    <AppLayout setRedirectPath={setRedirectPath}>
+      <Outlet />
+    </AppLayout>
+  </>
 }
 
 export default PrivateLayout;
